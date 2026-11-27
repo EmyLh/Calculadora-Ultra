@@ -1,0 +1,9 @@
+[project]
+name = "calculadora-ultra"
+version = "1.0.0"
+description = "Calculadora Ultra com Conversor e Historico"
+dependencies = ["flet"]
+
+[tool.flet]
+org = "com.calculadoraultra"
+product = "Calculadora Ultra"
