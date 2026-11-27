@@ -1,0 +1,36 @@
+name: Gerar APK Android
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, principal ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: "zulu"
+          java-version: "17"
+
+      - name: Instalar Flet
+        run: pip install flet flet-cli
+
+      - name: Gerar APK
+        run: flet build apk
+
+      - name: Salvar APK para Download
+        uses: actions/upload-artifact@v4
+        with:
+          name: Calculadora-Ultra-APK
+          path: build/apk/*.apk
